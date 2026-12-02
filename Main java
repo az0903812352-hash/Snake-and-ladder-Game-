@@ -1,0 +1,32 @@
+package com.example.malaz;
+
+
+
+import java.util.Scanner;
+import java.util.Random;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Random rand = new Random();
+
+        int position = 0; // مكانك في اللعبة بتبدي من 0
+
+        System.out.println("===== لعبة سلم وثعبان =====");
+        System.out.println("الهدف: تصلي المربع 100");
+
+        while(position < 100){
+            System.out.print("اضغطي Enter عشان ترمي الزهر...");
+            input.nextLine(); // عشان نستنى تدوسي Enter
+
+            int dice = rand.nextInt(6) + 1; // زهر من 1 ل 6
+            System.out.println("طلع ليك: " + dice);
+
+            position = position + dice; // اتحركي لقدام
+            System.out.println("بقيتي في المربع رقم: " + position);
+            System.out.println("--------------------");
+        }
+
+        System.out.println("مبروووك وصلتي 100 فزتي 🎉🎉");
+    }
+}
