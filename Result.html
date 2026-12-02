@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام نتائج الثالث علمي — Malaz Sulieman Hassan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+        }
+        .designer-header {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #ffffff;
+            padding: 22px 24px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .designer-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            direction: ltr;
+        }
+        .designer-header h1 {
+            margin: 6px 0 8px;
+            font-size: 26px;
+        }
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin: 0;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .field label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+        }
+        input, select, button {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-green {
+            background-color: #059669;
+        }
+        .btn-green:hover {
+            background-color: #047857;
+        }
+        .btn-red {
+            background-color: #dc2626;
+        }
+        .btn-red:hover {
+            background-color: #b91c1c;
+        }
+        .add-btn-wrap {
+            display: flex;
+            align-items: flex-end;
+        }
+        .add-btn-wrap button {
+            width: 100%;
+            padding: 11px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+        }
+        .girls-card {
+            background: linear-gradient(135deg, #db2777, #be185d);
+        }
+        .boys-card {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+        }
+        .total-card {
+            background: linear-gradient(135deg, #4f46e5, #3730a3);
+        }
+        .card h3 {
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            font-size: 18px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .stat-row strong {
+            font-size: 17px;
+        }
+        .result-banner {
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 480px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f8fafc;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .delete-btn {
+            background-color: #ef4444;
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+        footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #475569;
+            font-size: 14px;
+        }
+        footer strong {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="designer-header">
+        <div class="designer-badge">Designed by Malaz Sulieman Hassan</div>
+        <h1>🎓 نظام نتائج الصف الثالث علمي — مقارنة البنات والأولاد</h1>
+        <p class="subtitle">المواد: قرآن • عربي • إنجليزي • رياضيات • أحياء • فيزياء • كيمياء (كل مادة من 100 — المجموع من 700)</p>
+    </header>
+
+    <!-- شريط الأدوات والتوليد السريع -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button class="btn-green" onclick="generateSampleData(100, 100)">⚡ توليد 100 طالب + 100 طالبة</button>
+            <button class="btn-red" onclick="clearAllData()">🗑️ مسح الكل</button>
+        </div>
+        <div class="toolbar-group">
+            <input type="text" id="searchInput" placeholder="بحث بالاسم..." oninput="renderTable()">
+            <select id="filterGender" onchange="renderTable()">
+                <option value="الكل">عرض الكل</option>
+                <option value="بنت">البنات فقط</option>
+                <option value="ولد">الأولاد فقط</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة طالب جديد -->
+    <div class="form-grid">
+        <div class="field">
+            <label>الاسم</label>
+            <input type="text" id="name" placeholder="اسم الطالب">
+        </div>
+        <div class="field">
+            <label>النوع</label>
+            <select id="gender">
+                <option value="بنت">بنت</option>
+                <option value="ولد">ولد</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>قرآن</label>
+            <input type="number" id="quran" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>عربي</label>
+            <input type="number" id="arabic" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>إنجليزي</label>
+            <input type="number" id="english" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>رياضيات</label>
+            <input type="number" id="math" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>أحياء</label>
+            <input type="number" id="biology" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>فيزياء</label>
+            <input type="number" id="physics" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="field">
+            <label>كيمياء</label>
+            <input type="number" id="chemistry" min="0" max="100" placeholder="0-100">
+        </div>
+        <div class="add-btn-wrap">
+            <button onclick="addStudent()">+ إضافة</button>
+        </div>
+    </div>
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="cards">
+        <div class="card girls-card">
+            <h3>👩 إحصائيات البنات</h3>
+            <div class="stat-row"><span>العدد:</span> <strong id="girlsCount">0</strong></div>
+            <div class="stat-row"><span>متوسط المجموع (من 700):</span> <strong id="girlsAvgTotal">0.00</strong></div>
+            <div class="stat-row"><span>متوسط النسبة المئوية:</span> <strong id="girlsAvgPct">0.00%</strong></div>
+            <div class="stat-row"><span>أعلى مجموع:</span> <strong id="girlsMax">0</strong></div>
+        </div>
+
+        <div class="card boys-card">
+            <h3>👦 إحصائيات الأولاد</h3>
+            <div class="stat-row"><span>العدد:</span> <strong id="boysCount">0</strong></div>
+            <div class="stat-row"><span>متوسط المجموع (من 700):</span> <strong id="boysAvgTotal">0.00</strong></div>
+            <div class="stat-row"><span>متوسط النسبة المئوية:</span> <strong id="boysAvgPct">0.00%</strong></div>
+            <div class="stat-row"><span>أعلى مجموع:</span> <strong id="boysMax">0</strong></div>
+        </div>
+
+        <div class="card total-card">
+            <h3>📊 الإجمالي العام</h3>
+            <div class="stat-row"><span>العدد الكلي:</span> <strong id="totalCount">0</strong></div>
+            <div class="stat-row"><span>المتوسط العام (من 700):</span> <strong id="totalAvgTotal">0.00</strong></div>
+            <div class="stat-row"><span>متوسط النسبة المئوية:</span> <strong id="totalAvgPct">0.00%</strong></div>
+            <div class="stat-row"><span>أعلى مجموع عام:</span> <strong id="totalMax">0</strong></div>
+        </div>
+    </div>
+
+    <div class="result-banner" id="comparisonResult">
+        أضيفي بيانات أو اضغطي على "توليد 100 طالب + 100 طالبة" لعرض المقارنة.
+    </div>
+
+    <!-- جدول الطلاب -->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الاسم</th>
+                    <th>النوع</th>
+                    <th>قرآن</th>
+                    <th>عربي</th>
+                    <th>إنجليزي</th>
+                    <th>رياضيات</th>
+                    <th>أحياء</th>
+                    <th>فيزياء</th>
+                    <th>كيمياء</th>
+                    <th>المجموع (700)</th>
+                    <th>النسبة</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="studentsTable"></tbody>
+        </table>
+    </div>
+
+    <footer>
+        تصميم وإعداد: <strong>Malaz Sulieman Hassan</strong> — نظام مقارنة نتائج الصف الثالث علمي
+    </footer>
+</div>
+
+<script>
+    const SUBJECTS = ['quran', 'arabic', 'english', 'math', 'biology', 'physics', 'chemistry'];
+    let students = JSON.parse(localStorage.getItem('malazThirdSecSciStudents')) || [];
+
+    function calcTotal(s) {
+        return SUBJECTS.reduce((sum, key) => sum + Number(s[key] || 0), 0);
+    }
+
+    function addStudent() {
+        const name = document.getElementById('name').value.trim();
+        const gender = document.getElementById('gender').value;
+
+        if (!name) {
+            alert("يرجى إدخال اسم الطالب أو الطالبة.");
+            return;
+        }
+
+        const scores = {};
+        for (const key of SUBJECTS) {
+            const val = parseFloat(document.getElementById(key).value);
+            if (isNaN(val) || val < 0 || val > 100) {
+                alert("يرجى إدخال درجة صحيحة (من 0 إلى 100) لجميع المواد السبع.");
+                return;
+            }
+            scores[key] = val;
+        }
+
+        students.push({
+            id: Date.now() + Math.random(),
+            name,
+            gender,
+            ...scores
+        });
+
+        saveAndUpdate();
+
+        document.getElementById('name').value = '';
+        SUBJECTS.forEach(key => document.getElementById(key).value = '');
+        document.getElementById('name').focus();
+    }
+
+    function generateSampleData(boysNum, girlsNum) {
+        const boyNames = ["أحمد", "محمد", "عمر", "يوسف", "محمود", "مصطفى", "إبراهيم", "علي", "خالد", "طارق", "حسام", "كريم", "زياد", "آدم", "سيف"];
+        const girlNames = ["فاطمة", "مريم", "عائشة", "آية", "نور", "سارة", "هدى", "منى", "زينب", "أسماء", "إسراء", "جنى", "منة", "رقية", "رحمة"];
+
+        const generated = [];
+        const randScore = () => Math.floor(Math.random() * 46) + 55;
+
+        for (let i = 1; i <= boysNum; i++) {
+            const baseName = boyNames[(i - 1) % boyNames.length];
+            generated.push({
+                id: 'b-' + i + '-' + Date.now(),
+                name: `${baseName} (طالب ${i})`,
+                gender: 'ولد',
+                quran: randScore(),
+                arabic: randScore(),
+                english: randScore(),
+                math: randScore(),
+                biology: randScore(),
+                physics: randScore(),
+                chemistry: randScore()
+            });
+        }
+
+        for (let i = 1; i <= girlsNum; i++) {
+            const baseName = girlNames[(i - 1) % girlNames.length];
+            generated.push({
+                id: 'g-' + i + '-' + Date.now(),
+                name: `${baseName} (طالبة ${i})`,
+                gender: 'بنت',
+                quran: randScore(),
+                arabic: randScore(),
+                english: randScore(),
+                math: randScore(),
+                biology: randScore(),
+                physics: randScore(),
+                chemistry: randScore()
+            });
+        }
+
+        students = generated;
+        saveAndUpdate();
+    }
+
+    function deleteStudent(id) {
+        students = students.filter(s => s.id !== id);
+        saveAndUpdate();
+    }
+
+    function clearAllData() {
+        if (!students.length) return;
+        if (confirm("هل أنتِ متأكدة من مسح جميع بيانات الطلاب؟")) {
+            students = [];
+            saveAndUpdate();
+        }
+    }
+
+    function saveAndUpdate() {
+        localStorage.setItem('malazThirdSecSciStudents', JSON.stringify(students));
+        updateStats();
+        renderTable();
+    }
+
+    function updateStats() {
+        const boysTotals = students.filter(s => s.gender === 'ولد').map(calcTotal);
+        const girlsTotals = students.filter(s => s.gender === 'بنت').map(calcTotal);
+        const allTotals = students.map(calcTotal);
+
+        const avg = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+        const maxVal = arr => arr.length ? Math.max(...arr) : 0;
+
+        const boysAvg = avg(boysTotals);
+        const girlsAvg = avg(girlsTotals);
+        const allAvg = avg(allTotals);
+
+        document.getElementById('boysCount').textContent = boysTotals.length;
+        document.getElementById('boysAvgTotal').textContent = boysAvg.toFixed(2);
+        document.getElementById('boysAvgPct').textContent = ((boysAvg / 700) * 100).toFixed(2) + '%';
+        document.getElementById('boysMax').textContent = maxVal(boysTotals);
+
+        document.getElementById('girlsCount').textContent = girlsTotals.length;
+        document.getElementById('girlsAvgTotal').textContent = girlsAvg.toFixed(2);
+        document.getElementById('girlsAvgPct').textContent = ((girlsAvg / 700) * 100).toFixed(2) + '%';
+        document.getElementById('girlsMax').textContent = maxVal(girlsTotals);
+
+        document.getElementById('totalCount').textContent = allTotals.length;
+        document.getElementById('totalAvgTotal').textContent = allAvg.toFixed(2);
+        document.getElementById('totalAvgPct').textContent = ((allAvg / 700) * 100).toFixed(2) + '%';
+        document.getElementById('totalMax').textContent = maxVal(allTotals);
+
+        const banner = document.getElementById('comparisonResult');
+        if (boysTotals.length > 0 && girlsTotals.length > 0) {
+            const diff = Math.abs(girlsAvg - boysAvg).toFixed(2);
+            if (girlsAvg > boysAvg) {
+                banner.textContent = `🏆 تفوق البنات في المتوسط العام (${girlsAvg.toFixed(2)} من 700) مقابل الأولاد (${boysAvg.toFixed(2)} من 700) بفارق ${diff} درجة.`;
+            } else if (boysAvg > girlsAvg) {
+                banner.textContent = `🏆 تفوق الأولاد في المتوسط العام (${boysAvg.toFixed(2)} من 700) مقابل البنات (${girlsAvg.toFixed(2)} من 700) بفارق ${diff} درجة.`;
+            } else {
+                banner.textContent = `🤝 تعادل تام في المتوسط العام بين البنات والأولاد (${girlsAvg.toFixed(2)} من 700).`;
+            }
+        } else {
+            banner.textContent = "يلزم وجود بيانات للبنات والأولاد معاً لعرض نتيجة المقارنة.";
+        }
+    }
+
+    function renderTable() {
+        const search = document.getElementById('searchInput').value.trim().toLowerCase();
+        const filter = document.getElementById('filterGender').value;
+        const tbody = document.getElementById('studentsTable');
+
+        const filtered = students.filter(s => {
+            const matchesGender = (filter === 'الكل') || (s.gender === filter);
+            const matchesName = s.name.toLowerCase().includes(search);
+            return matchesGender && matchesName;
+        });
+
+        tbody.innerHTML = filtered.map((s, idx) => {
+            const total = calcTotal(s);
+            const pct = ((total / 700) * 100).toFixed(1) + '%';
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${s.name}</td>
+                    <td>${s.gender}</td>
+                    <td>${s.quran}</td>
+                    <td>${s.arabic}</td>
+                    <td>${s.english}</td>
+                    <td>${s.math}</td>
+                    <td>${s.biology}</td>
+                    <td>${s.physics}</td>
+                    <td>${s.chemistry}</td>
+                    <td><strong>${total}</strong></td>
+                    <td>${pct}</td>
+                    <td><button class="delete-btn" onclick="deleteStudent('${s.id}')">حذف</button></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    updateStats();
+    renderTable();
+</script>
+
+</body>
+</html>
